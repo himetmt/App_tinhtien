@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y}</style>
+  <title>Bills</title>
+  <script src="view-switch.js" data-page="mobile"></script>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#F6FBFB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bills" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style-mobile.css" />
+</head>
+<body data-tab="spend">
+  <main class="app-shell">
+    <header class="app-header">
+      <section class="hero">
+        <small class="hero-label">Bill</small>
+        <div class="hero-bill">
+          <select id="billSelect" aria-label="Chọn hóa đơn"></select>
+          <div class="more-wrap">
+            <button id="moreBtn" class="hero-btn" type="button" aria-expanded="false" aria-label="Tùy chọn hóa đơn" title="Tùy chọn hóa đơn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="5" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="12" cy="19" r="1.7"/></svg></button>
+            <div id="moreMenu" class="more-menu" hidden>
+              <button id="billNewBtn" class="menu-item" type="button" title="Thêm hóa đơn" aria-label="Thêm hóa đơn"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#BFE0F5"/><path d="M24 14v20M14 24h20"/></svg>Thêm hóa đơn</button>
+              <button id="billDeleteBtn" class="menu-item" type="button" title="Xóa hóa đơn" aria-label="Xóa hóa đơn"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 15l2 26h20l2-26z" fill="#BFE0F5"/><path d="M8 15h32M19 15V8h10v7M20 23v12M28 23v12"/></svg>Xóa hóa đơn</button>
+              <button id="billRenameBtn" class="menu-item" type="button" title="Sửa tên hóa đơn" aria-label="Sửa tên hóa đơn"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l2-10L31 9l8 8-21 21z" fill="#F9DE8F"/><path d="M26 14l8 8"/></svg>Sửa tên hóa đơn</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div class="hero-sub"><span id="peopleCount">3</span> người<span id="heroShared" hidden> · đang chia sẻ</span></div>
+          <div class="hero-actions">
+            <div class="share-popover-wrap">
+              <button id="shareBtn" class="hero-btn" type="button" aria-expanded="false" aria-label="Chia sẻ" title="Chia sẻ"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 22v16a4 4 0 004 4h22a4 4 0 004-4V22" fill="#BFE0F5"/><path d="M24 30V6M15 15l9-9 9 9"/></svg></button>
+              <div id="sharePopover" class="people-popover share-popover" hidden></div>
+            </div>
+            <div class="people-popover-wrap">
+              <button id="peopleBtn" class="hero-btn" type="button" aria-expanded="false" aria-label="Người" title="Người"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6" fill="#F9DE8F"/><circle cx="33" cy="17" r="5" fill="#BFE0F5"/><path d="M5 38c0-7 5-12 12-12s12 5 12 12zM28 38c0-5 3-9 7-9s8 4 8 9z" fill="#F2788F"/></svg></button>
+              <div id="peoplePopover" class="people-popover" hidden></div>
+            </div>
+            <button id="resetBtn" class="hero-btn" type="button" aria-label="Xóa dữ liệu hóa đơn hiện tại" title="Xóa dữ liệu hóa đơn hiện tại"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 31L21 16a4 4 0 015.7 0l7.3 7.3a4 4 0 010 5.7L24 39H14z" fill="#F2788F"/><path d="M19 22l14 14M25 40h17"/></svg></button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <section class="workspace" aria-label="Khu vực tính tiền">
+      <div id="peopleGrid" class="people-grid" aria-label="Các khoản đã chi"></div>
+
+      <div class="result-column">
+        <aside class="result-panel" aria-label="Kết quả thanh toán">
+          <button
+            id="resultTitleBtn"
+            class="result-title-btn"
+            type="button"
+            aria-expanded="false"
+          >
+            <span>TỔNG</span>
+            <span class="result-title-caret">⌄</span>
+          </button>
+
+          <div class="mode-toggle" role="group" aria-label="Cách hiển thị kết quả">
+            <button id="modePair" class="mode-btn" type="button" data-mode="pair">Trả riêng</button>
+            <button id="modeNet" class="mode-btn" type="button" data-mode="net">Trả gộp</button>
+          </div>
+
+          <div id="resultList" class="result-list"></div>
+        </aside>
+
+        <section class="note-panel" aria-label="Ghi chú tự do">
+          <div class="note-panel-head">
+            <h2 class="note-panel-title">Ghi chú</h2>
+          </div>
+          <textarea
+            id="notePad"
+            class="note-panel-input"
+            rows="2"
+            placeholder="Ghi chú tự do..."
+          ></textarea>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Template: cột của từng người -->
+  <template id="personTemplate">
+    <article class="person-panel">
+      <div class="person-head">
+        <h2 class="person-title"></h2>
+      </div>
+      <div class="active-groups"></div>
+    </article>
+  </template>
+
+  <!-- Template: từng nhóm chi tiêu -->
+  <template id="groupTemplate">
+    <section class="expense-group">
+      <div class="group-topline">
+        <div class="group-heading">
+          <h3 class="group-title"></h3>
+          <button
+            class="group-add-btn"
+            type="button"
+            title="Thêm khoản"
+            aria-label="Thêm khoản"
+          >＋</button>
+        </div>
+
+        <div class="group-summary" aria-label="Tổng hợp nhóm">
+          <div class="summary-row">
+            <span class="summary-label">Tổng</span>
+            <strong class="summary-value summary-total">—</strong>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label summary-share-label">Mỗi người</span>
+            <strong class="summary-value summary-share">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-members"></div>
+      <div class="expense-rows"></div>
+    </section>
+  </template>
+
+  <nav class="tabbar" aria-label="Chuyển mục"><div>
+    <button class="tab on" type="button" data-tab="spend"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#BFE0F5"/><path d="M18 16h12M18 24h12M18 32h7"/></svg>Chi tiêu</button>
+    <button class="tab" type="button" data-tab="total"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 10l-3-4h20l-3 4"/><path d="M17 10c-9 7-12 14-10 24 1 6 8 8 17 8s16-2 17-8c2-10-1-17-10-24z" fill="#F9DE8F"/><path d="M24 19v16M28 22c-1-2-7-2-8 1s8 3 8 6-6 4-8 1"/></svg>Tổng</button>
+    <button class="tab" type="button" data-tab="note"><svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z" fill="#F9DE8F"/><path d="M30 6v8h8M16 24h16M16 31h16M16 38h8"/></svg>Ghi chú</button>
+  </div></nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="ui-mobile.js"></script>
+  <script src="select-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>html{touch-action:pan-x pan-y}</style>
+  <title>Bills</title>
+  <script src="view-switch.js" data-page="desktop"></script>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#f5f6f7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bills" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style-desktop.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <h1><img class="bill-icon" src="header-icon.png" alt="" aria-hidden="true" /> Bills</h1>
+        <div class="bill-switch">
+          <select id="billSelect" aria-label="Chọn hóa đơn"></select>
+          <button id="billNewBtn" class="icon-btn" type="button" title="Hóa đơn mới" aria-label="Hóa đơn mới">＋</button>
+          <button id="billRenameBtn" class="icon-btn" type="button" title="Đổi tên hóa đơn" aria-label="Đổi tên hóa đơn">✎</button>
+          <button id="billDeleteBtn" class="icon-btn" type="button" title="Xóa hóa đơn" aria-label="Xóa hóa đơn">🗑</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="share-popover-wrap">
+          <button id="shareBtn" class="ghost-btn" type="button" aria-expanded="false">🔗 Chia sẻ</button>
+          <div id="sharePopover" class="people-popover share-popover" hidden></div>
+        </div>
+        <div class="people-popover-wrap">
+          <button id="peopleBtn" class="ghost-btn" type="button" aria-expanded="false">
+            👥 Người (<span id="peopleCount">3</span>)
+          </button>
+          <div id="peoplePopover" class="people-popover" hidden></div>
+        </div>
+        <button id="resetBtn" class="ghost-btn" type="button">Xóa dữ liệu</button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Khu vực tính tiền">
+      <div id="peopleGrid" class="people-grid" aria-label="Các khoản đã chi"></div>
+
+      <div class="result-column">
+        <aside class="result-panel" aria-label="Kết quả thanh toán">
+          <button
+            id="resultTitleBtn"
+            class="result-title-btn"
+            type="button"
+            aria-expanded="false"
+          >
+            <span>TỔNG</span>
+            <span class="result-title-caret">⌄</span>
+          </button>
+
+          <div class="mode-toggle" role="group" aria-label="Cách hiển thị kết quả">
+            <button id="modePair" class="mode-btn" type="button" data-mode="pair">Trả riêng</button>
+            <button id="modeNet" class="mode-btn" type="button" data-mode="net">Trả gộp</button>
+          </div>
+
+          <div id="resultList" class="result-list"></div>
+        </aside>
+
+        <section class="note-panel" aria-label="Ghi chú tự do">
+          <div class="note-panel-head">
+            <h2 class="note-panel-title">Ghi chú</h2>
+          </div>
+          <textarea
+            id="notePad"
+            class="note-panel-input"
+            rows="2"
+            placeholder="Ghi chú tự do..."
+          ></textarea>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Template: cột của từng người -->
+  <template id="personTemplate">
+    <article class="person-panel">
+      <div class="person-head">
+        <h2 class="person-title"></h2>
+      </div>
+      <div class="active-groups"></div>
+    </article>
+  </template>
+
+  <!-- Template: từng nhóm chi tiêu -->
+  <template id="groupTemplate">
+    <section class="expense-group">
+      <div class="group-topline">
+        <div class="group-heading">
+          <h3 class="group-title"></h3>
+          <button
+            class="group-add-btn"
+            type="button"
+            title="Thêm khoản"
+            aria-label="Thêm khoản"
+          >＋</button>
+        </div>
+
+        <div class="group-summary" aria-label="Tổng hợp nhóm">
+          <div class="summary-row">
+            <span class="summary-label">Tổng</span>
+            <strong class="summary-value summary-total">—</strong>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label summary-share-label">Mỗi người</span>
+            <strong class="summary-value summary-share">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-members"></div>
+      <div class="expense-rows"></div>
+    </section>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="ui-desktop.js"></script>
+</body>
+</html>
